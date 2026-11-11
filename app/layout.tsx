@@ -8,15 +8,16 @@ const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'sw
 const playfair = Playfair_Display({ subsets: ['latin'], variable: '--font-playfair', display: 'swap' })
 
 export const metadata: Metadata = {
+  icons: { icon: "/logo-globe.png", apple: "/logo-globe.png" },
   title: `${hotel.name} | The Place of Luxury and Comfort`,
   description: 'Discover elegant accommodation, restaurant and rooftop bar at Villa Engracia Suites, 15A Bourmediene Road, High Cost, Kaduna, Nigeria.',
   openGraph: {
     title: `${hotel.name} | The Place of Luxury and Comfort`,
     description: 'Accommodation, restaurant and rooftop bar in Kaduna, Nigeria.',
     type: 'website',
-    images: [{ url: hotel.images.courtyard.src, alt: hotel.images.courtyard.alt }],
+    images: [{ url: "/logo-globe.png", alt: "Villa Engracia Suites red globe logo" }],
   },
-  twitter: { card: 'summary_large_image', title: hotel.name, description: hotel.tagline, images: [hotel.images.courtyard.src] },
+  twitter: { card: 'summary_large_image', title: hotel.name, description: hotel.tagline, images: ["/logo-globe.png"] },
   generator: 'v0.app',
 }
 
