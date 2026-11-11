@@ -1,4 +1,4 @@
-export const hotel = {
+export const siteConfig = {
   name: "Villa Engracia Suites",
   shortName: "V.E.S",
   tagline: "The Place of Luxury and Comfort",
@@ -6,6 +6,7 @@ export const hotel = {
   rc: "3769855",
   phones: ["09063129141", "07019539957"],
   whatsapp: "2349063129141",
+  developerWhatsapp: "2348165212254",
   images: {
     courtyard: { src: "/images/hero-1-courtyard.jpg", alt: "Sunlit paved courtyard walkway at Villa Engracia Suites, framed by the hotel building and a leafy mango tree" },
     gate: { src: "/images/hero-2-gate.jpg", alt: "Villa Engracia Suites entrance with its black and gold ornamental sliding gate" },
@@ -25,4 +26,6 @@ export const hotel = {
   ],
 } as const;
 
-export type HotelImageKey = keyof typeof hotel.images;
+export const hotel = siteConfig;
+
+export type HotelImageKey = keyof typeof siteConfig.images;
