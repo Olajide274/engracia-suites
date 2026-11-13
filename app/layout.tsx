@@ -31,6 +31,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     telephone: hotel.phones.map((phone) => `+234${phone.slice(1)}`), email: hotel.email, sameAs: [hotel.instagram, 'https://www.facebook.com/profile.php?id=61596736490272'], priceRange: '₦35,000–₦55,000',
     image: Object.values(hotel.images).map((image) => image.src), url: 'https://example.com',
     geo: { '@type': 'GeoCoordinates', latitude: hotel.lat, longitude: hotel.lng },
+    hasMap: hotel.mapsUrl,
     amenityFeature: ['Air-conditioning', 'Free Wi-Fi', 'Restaurant', 'Bar & Rooftop Lounge', 'Secure Gated Parking', '24/7 Security', 'Power Backup', 'Room Service', 'CCTV', 'Smart TV'].map((name) => ({ '@type': 'LocationFeatureSpecification', name, value: true })),
     containsPlace: hotel.rooms.map((room) => ({ '@type': 'HotelRoom', name: room.name, description: room.description, image: room.images.map((key) => hotel.images[key].src), offers: { '@type': 'Offer', price: Number(room.price.replace(/[^\d]/g, '')), priceCurrency: 'NGN' } })),
   }

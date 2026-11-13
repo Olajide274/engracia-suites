@@ -9,8 +9,9 @@ export const siteConfig = {
   email: "villaengraciasuites@gmail.com",
   instagram: "https://instagram.com/villaengracia",
   developerWhatsapp: "2348165212254",
-  lat: 10.459732,
-  lng: 7.445609,
+  lat: 10.4614414,
+  lng: 7.4448113,
+  mapsUrl: "https://maps.app.goo.gl/o23vDN3HkyxjB22Q9",
   images: {
     courtyard: { src: "/images/hero-1-courtyard.jpg", alt: "Sunlit paved courtyard walkway at Villa Engracia Suites, framed by the hotel building and a leafy mango tree" },
     gate: { src: "/images/hero-2-gate.jpg", alt: "Villa Engracia Suites entrance with its black and gold ornamental sliding gate" },
