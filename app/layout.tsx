@@ -10,14 +10,14 @@ const playfair = Playfair_Display({ subsets: ['latin'], variable: '--font-playfa
 export const metadata: Metadata = {
   icons: { icon: "/logo-globe.png", apple: "/logo-globe.png" },
   title: `${hotel.name} | The Place of Luxury and Comfort`,
-  description: 'Discover elegant accommodation, restaurant and rooftop bar at Villa Engracia Suites, 15A Bourmediene Road, High Cost, Kaduna, Nigeria.',
+  description: 'Discover Deluxe, Super Deluxe and Executive Suite rooms at Villa Engracia Suites, alongside welcoming dining and a rooftop bar in Kaduna, Nigeria.',
   openGraph: {
     title: `${hotel.name} | The Place of Luxury and Comfort`,
-    description: 'Accommodation, restaurant and rooftop bar in Kaduna, Nigeria.',
+    description: 'Explore Deluxe, Super Deluxe and Executive Suite accommodation, restaurant and rooftop bar in Kaduna, Nigeria.',
     type: 'website',
     images: [{ url: "/logo-globe.png", alt: "Villa Engracia Suites red globe logo" }],
   },
-  twitter: { card: 'summary_large_image', title: hotel.name, description: hotel.tagline, images: ["/logo-globe.png"] },
+  twitter: { card: 'summary_large_image', title: hotel.name, description: 'Deluxe, Super Deluxe and Executive Suite rooms in Kaduna, Nigeria.', images: ["/logo-globe.png"] },
   generator: 'v0.app',
 }
 
@@ -28,10 +28,11 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     '@context': 'https://schema.org', '@type': 'Hotel', name: `${hotel.name} (${hotel.shortName})`,
     description: hotel.tagline,
     address: { '@type': 'PostalAddress', streetAddress: '15A Bourmediene Road, High Cost', addressLocality: 'Kaduna', addressCountry: 'NG' },
-    telephone: hotel.phones.map((phone) => `+234${phone.slice(1)}`), priceRange: '₦35,000–₦55,000',
+    telephone: hotel.phones.map((phone) => `+234${phone.slice(1)}`), email: hotel.email, sameAs: [hotel.instagram, 'https://www.facebook.com/profile.php?id=61596736490272'], priceRange: '₦35,000–₦55,000',
     image: Object.values(hotel.images).map((image) => image.src), url: 'https://example.com',
     geo: { '@type': 'GeoCoordinates', latitude: hotel.lat, longitude: hotel.lng },
     amenityFeature: ['Air-conditioning', 'Free Wi-Fi', 'Restaurant', 'Bar & Rooftop Lounge', 'Secure Gated Parking', '24/7 Security', 'Power Backup', 'Room Service', 'CCTV', 'Smart TV'].map((name) => ({ '@type': 'LocationFeatureSpecification', name, value: true })),
+    containsPlace: hotel.rooms.map((room) => ({ '@type': 'HotelRoom', name: room.name, description: room.description, image: room.images.map((key) => hotel.images[key].src), offers: { '@type': 'Offer', price: Number(room.price.replace(/[^\d]/g, '')), priceCurrency: 'NGN' } })),
   }
   return <html lang="en"><body className={`${inter.variable} ${playfair.variable} antialiased`}><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />{children}{process.env.NODE_ENV === 'production' && <Analytics />}</body></html>
 }
