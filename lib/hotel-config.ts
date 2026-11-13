@@ -7,6 +7,8 @@ export const siteConfig = {
   phones: ["09063129141", "07019539957"],
   whatsapp: "2349063129141",
   developerWhatsapp: "2348165212254",
+  lat: 10.459732,
+  lng: 7.445609,
   images: {
     courtyard: { src: "/images/hero-1-courtyard.jpg", alt: "Sunlit paved courtyard walkway at Villa Engracia Suites, framed by the hotel building and a leafy mango tree" },
     gate: { src: "/images/hero-2-gate.jpg", alt: "Villa Engracia Suites entrance with its black and gold ornamental sliding gate" },
