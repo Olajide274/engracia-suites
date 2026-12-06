@@ -8,12 +8,16 @@ const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'sw
 const playfair = Playfair_Display({ subsets: ['latin'], variable: '--font-playfair', display: 'swap' })
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://www.villaengraciasuites.com.ng'),
+  alternates: { canonical: '/' },
   icons: { icon: "/logo-globe.png", apple: "/logo-globe.png" },
-  title: `${hotel.name} | The Place of Luxury and Comfort`,
+  title: `${hotel.name} | Hotel in High Cost, Kaduna`,
   description: 'Discover Deluxe, Super Deluxe and Executive Suite rooms at Villa Engracia Suites, alongside welcoming dining and a rooftop bar in Kaduna, Nigeria.',
   openGraph: {
-    title: `${hotel.name} | The Place of Luxury and Comfort`,
+    title: `${hotel.name} | Hotel in High Cost, Kaduna`,
     description: 'Explore Deluxe, Super Deluxe and Executive Suite accommodation, restaurant and rooftop bar in Kaduna, Nigeria.',
+    url: 'https://www.villaengraciasuites.com.ng',
+    siteName: hotel.name,
     type: 'website',
     images: [{ url: "/logo-globe.png", alt: "Villa Engracia Suites red globe logo" }],
   },
@@ -27,9 +31,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   const structuredData = {
     '@context': 'https://schema.org', '@type': 'Hotel', name: `${hotel.name} (${hotel.shortName})`,
     description: hotel.tagline,
-    address: { '@type': 'PostalAddress', streetAddress: '15A Bourmediene Road, High Cost', addressLocality: 'Kaduna', addressCountry: 'NG' },
+    address: { '@type': 'PostalAddress', streetAddress: '15A Bourmediene Road, High Cost', addressLocality: 'Kaduna', addressRegion: 'Kaduna State', addressCountry: 'NG' },
     telephone: hotel.phones.map((phone) => `+234${phone.slice(1)}`), email: hotel.email, sameAs: [hotel.instagram, 'https://www.facebook.com/profile.php?id=61596736490272'], priceRange: '₦35,000–₦55,000',
-    image: Object.values(hotel.images).map((image) => image.src), url: 'https://example.com',
+    image: Object.values(hotel.images).map((image) => image.src), url: 'https://www.villaengraciasuites.com.ng',
     geo: { '@type': 'GeoCoordinates', latitude: hotel.lat, longitude: hotel.lng },
     hasMap: hotel.mapsUrl,
     amenityFeature: ['Air-conditioning', 'Free Wi-Fi', 'Restaurant', 'Bar & Rooftop Lounge', 'Secure Gated Parking', '24/7 Security', 'Power Backup', 'Room Service', 'CCTV', 'Smart TV'].map((name) => ({ '@type': 'LocationFeatureSpecification', name, value: true })),
