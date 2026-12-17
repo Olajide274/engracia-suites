@@ -1,8 +1,12 @@
-export default function sitemap() {
+import { MetadataRoute } from 'next'
+
+export default function sitemap(): MetadataRoute.Sitemap {
   return [
     {
-      url: "https://www.villaengraciasuites.com.ng",
+      url: 'https://www.villaengraciasuites.com.ng',
       lastModified: new Date(),
+      changeFrequency: 'weekly',
+      priority: 1,
     },
   ]
 }
